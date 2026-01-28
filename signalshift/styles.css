@@ -1,0 +1,264 @@
+/* ================= GLOBAL ================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: linear-gradient(135deg, #e6f7f4, #eaf2ff);
+    color: #1f2937;
+}
+
+/* ================= HEADER ================= */
+.app-header {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #0ea5a4, #2563eb);
+    color: white;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* ================= NAV BAR ================= */
+.main-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px auto;
+}
+
+.nav-btn {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #e5e7eb;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-btn.active {
+    background: linear-gradient(135deg, #0ea5a4, #2563eb);
+    color: white;
+}
+.nav-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.nav-controls button {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.nav-popup {
+    max-width: 300px;
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    margin: 15px auto;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ================= TABS ================= */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ================= ROUTE PANEL ================= */
+.route-panel {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 16px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.route-inputs {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.route-inputs input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 15px;
+}
+
+.route-inputs input:focus {
+    outline: none;
+    border-color: #0ea5a4;
+}
+
+.route-inputs button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.route-summary {
+    margin-top: 12px;
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+}
+
+/* ================= VEHICLE SELECTOR ================= */
+.vehicle-selector {
+    display: flex;
+    gap: 14px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+/* Card */
+.vehicle-card {
+    flex: 1;
+    min-width: 100px;
+    background: linear-gradient(180deg, #f8fafc, #eef2f7);
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* Hover */
+.vehicle-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+/* Active */
+.vehicle-card.active {
+    border-color: #0ea5a4;
+    background: linear-gradient(180deg, #e0f2fe, #ccfbf1);
+    box-shadow: 0 0 0 2px rgba(14,165,164,0.25),
+                0 12px 25px rgba(14,165,164,0.25);
+}
+
+/* Label */
+.vehicle-card span {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* SVG Icon */
+.vehicle-icon {
+    width: 54px;
+    height: 30px;
+    fill: #1e293b;
+    transition: transform 0.25s ease, fill 0.25s ease;
+}
+
+/* Icon hover */
+.vehicle-card:hover .vehicle-icon {
+    transform: scale(1.1);
+}
+
+/* Icon active */
+.vehicle-card.active .vehicle-icon {
+    fill: #0ea5a4;
+}
+
+
+/* ================= MAP ================= */
+.map-section {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+#map-box {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+#map-box img {
+    width: 100%;
+    display: block;
+}
+
+#mapCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* ================= DASHBOARD ================= */
+.dashboard {
+    max-width: 1100px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.chart-card {
+    background: white;
+    padding: 16px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.chart-card h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+/* ================= FOOTER ================= */
+.app-footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+    color: #475569;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .route-summary {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+}
